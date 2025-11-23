@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 ECOmmerce: Signup</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" sizes="32x32">
+    <link rel="stylesheet" href="css/style1.css">
+</head>
+<body>
+    <header>
+        <p style="margin: 0;">v1.0</p>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" onclick="toggleMenu()">☰</button>
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="account.html">Account</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+   <main class="main4">
+    <section class="signup2-section">
+        <h3>ID UPLOAD</h3>
+
+        <form action="upload-handler.php" method="POST" enctype="multipart/form-data">
+            
+            <!-- ID Type Selection -->
+            <label for="id-type">Choose ID Type</label>
+            <select id="id-type" name="id-type" required>
+                <option value="" disabled selected>Select ID Type</option>
+                <option value="passport">Passport</option>
+                <option value="drivers_license">Driver's License</option>
+                <option value="national_id">National ID</option>
+                <option value="student_id">Student ID</option>
+            </select>
+            
+            <!-- Upload ID Front -->
+            <label for="id-upload-front">Upload a valid ID (front):</label>
+            <input type="file" id="id-upload-front" name="id-upload-front" accept="image/*,application/pdf" required>
+
+            <!-- Upload ID Back -->
+            <label for="id-upload-back">Upload a valid ID (back):</label>
+            <input type="file" id="id-upload-back" name="id-upload-back" accept="image/*,application/pdf" required>
+            
+            <!-- Submit Button -->
+            <a href="index.html" class="btn">submit</a>
+        </form>
+    </section>
+</main>
+
+
+
+
+    <footer>
+    <div class="footer-content">
+
+        <!-- Copyright Info -->
+        <p>&copy; 2025 ECOmmerce. All rights reserved.</p>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <a href="https://www.facebook.com/profile.php?id=61583953870200" target="_blank">Facebook</a>
+            <a href="https://vipdave009.github.io/MidTerm/">Created by || Dave Costillas</a>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="legal-links">
+            <a href="files/ECOMMERCE privacy.pdf">Privacy Policy</a>
+            <a href="files/ECOMMERCE T&S.pdf">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+</body>   

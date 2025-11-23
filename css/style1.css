@@ -1,0 +1,855 @@
+body{
+    background-color: #e6e0db;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Make sizing predictable and avoid overflow caused by padding/border */
+*,*::before,*::after{box-sizing: border-box}
+
+:root {
+    --header-height: 64px; /* default header height */
+}
+
+/* By default the header is in the normal flow (not fixed) so content won't be hidden.
+   We only add top padding to <main> when the header becomes fixed on larger screens. */
+main.fixed-header-padding {
+    padding-top: var(--header-height);
+}
+
+/* FOOTER AND HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* not fixed on mobile by default */
+    width: 100%;
+    background-color: rgba(125, 174, 122, 0.95);
+    padding: 8px 16px;
+    box-sizing: border-box;
+    text-align: right;
+    z-index: 50;
+}
+
+header nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+/* Mobile menu toggle button */
+.menu-toggle {
+    display: none; /* hidden on larger screens */
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #F5F5F5;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* Collapsed nav for small screens */
+.header-nav-collapsed {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* When header has .nav-open, show the collapsed nav */
+header.nav-open .header-nav-collapsed {
+    display: flex;
+}
+
+header nav a {
+    color: #F5F5F5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between; /* Distribute the content evenly across the footer */
+    align-items: center; /* Vertically align the content */
+    background-color: #2C2C2C;
+    color: #F5F5F5;
+    padding: 10px 20px; /* Adjust padding for spacing */
+    width: 100%;
+    bottom: 0; /* Fix it to the bottom */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; /* Limit the width of the content */
+    margin: 0 auto; /* Center the footer content */
+}
+
+footer p {
+    margin: 0; /* Remove default margin for the copyright */
+}
+
+footer a {
+    color: #F5F5F5;
+    text-decoration: none;
+    margin: 0 10px; /* Add spacing between links */
+    font-weight: bold;
+}
+
+footer a:hover {
+    color: #6FAF75; /* Highlight color for links */
+}
+
+.social-media a, .legal-links a {
+    color: #F5F5F5;
+}
+
+.social-media a:hover, .legal-links a:hover {
+    color: #6FAF75;
+}
+
+footer .social-media {
+    display: flex;
+}
+
+footer .legal-links {
+    display: flex;
+}
+
+
+/* INDEX PAGE*/
+
+.main1 {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F0F4F8;
+}
+
+.section1 {
+    position: relative; 
+    background-image: url('../assets/Tree.jpg');
+    background-size: cover;
+    background-position: center;
+    background-position-y: 40%;
+    min-height: 300px;
+    height: 40vh;
+    text-align: center;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 20vh;
+}
+
+.section1::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.section1 > * {
+    position: relative;
+    z-index: 2;
+}
+
+.section2 {
+    margin: 40px;
+    padding: 20px;
+    text-align: center;
+    background-color: #E8F5E9;
+    border-radius: 12px;
+    color: #2C2C2C;
+}
+
+.section2 button {
+    background-color: #6FAF75;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 20px 2px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.section2 button:hover {
+    background-color: #5B9A61;
+}
+
+.section3 {
+    display: flex;
+    flex-direction: row; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 40px; 
+    margin: 40px;
+    padding: 20px;
+    background-color: #AEEA94; 
+    border-radius: 9px;
+    color: #2C2C2C;
+    box-shadow: #5B9A61 0px 4px 6px -1px;
+}
+
+.section3 img {
+    max-width: 150px; /* control image size */
+    height: auto;
+}
+
+.section3 h3 {
+    margin-bottom: 10px;
+}
+
+.section3 p {
+    font-size: 16px;
+}
+
+/* ACCOUNT PAGE*/
+
+.main2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; 
+    background-color: #F0F4F8;
+}
+
+.login-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    padding: 40px 30px;
+    background-color: #E8F5E9;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #2C2C2C;
+}
+
+.login-section h2 {
+    margin-bottom: 25px;
+    color: #6FAF75;
+}
+
+.login-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* vertical spacing between inputs */
+}
+
+.login-section label {
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login-section input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #A7E399;
+    font-size: 16px;
+}
+
+.login-section input:focus {
+    outline: none;
+    border-color: #6FAF75;
+    box-shadow: 0 0 5px rgba(111, 175, 117, 0.5);
+}
+
+.login-section .btn {
+    background-color: #6FAF75;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-section .btn:hover {
+    background-color: #5B9A61;
+}
+
+.login-section p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.login-section a {
+    color: #6FAF75;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-section a:hover {
+    text-decoration: underline;
+}
+
+
+/* SIGNUP PAGE*/
+.main3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #F0F4F8;
+    min-height: 100vh; /* Ensure it takes up full viewport height */
+}
+
+.signup-section {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    align-items: center;
+    width: 350px; 
+    padding: 40px 30px;
+    background-color: #E8F5E9;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #2C2C2C;
+}
+
+.signup-section h2 {
+    margin-bottom: 25px;
+    color: #6FAF75;
+}
+
+.signup-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* vertical spacing between inputs */
+}
+
+.signup-section label {
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.signup-section input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #A7E399;
+    font-size: 16px;
+}
+
+.signup-section input:focus {
+    outline: none;
+    border-color: #6FAF75;
+    box-shadow: 0 0 5px rgba(111, 175, 117, 0.5);
+}
+
+.signup-section .btn {
+    background-color: #6FAF75;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.signup-section .btn:hover {
+    background-color: #5B9A61;
+}
+
+.signup-section p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.signup-section a {
+    color: #6FAF75;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.signup-section a:hover {
+    text-decoration: underline;
+}
+
+/* SIGNUP2 PAGE */
+.main4 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #F0F4F8;
+    min-height: 100vh; /* Ensure it takes up full viewport height */
+}
+
+.signup2-section {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 350px;
+    padding: 40px 30px;
+    background-color: #E8F5E9;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #2C2C2C;
+}
+
+.signup2-section h3 {
+    margin-bottom: 25px;
+    color: #6FAF75;
+}
+
+.signup2-section label {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.signup2-section input[type="file"],
+.signup2-section select {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #A7E399;
+    font-size: 16px;
+}
+
+.signup2-section input[type="file"]:focus,
+.signup2-section select:focus {
+    outline: none;
+    border-color: #6FAF75;
+    box-shadow: 0 0 5px rgba(111, 175, 117, 0.5);
+}
+
+.signup2-section .btn {
+    background-color: #6FAF75;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Make button full width */
+}
+
+.signup2-section .btn:hover {
+    background-color: #5B9A61;
+}
+
+
+/* PRODUCTS PAGE*/
+
+.products-main {
+    padding: 40px;
+    background-color: #F0F4F8;
+    gap: 20px; /* Space between grid items */;
+    margin-top: 30px;
+}
+
+.product-grid {
+    display: grid;
+    /* Responsive grid: auto-fit columns with a sensible min width */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; /* Space between grid items */
+    justify-items: center; /* Center items horizontally */
+    align-items: start; /* Align items to the top of the grid area */
+}
+
+.products-main div {
+    background-color: #E8F5E9;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.products-main img {
+    width: 100%; /* Make images fill the container */
+    height: 160px; /* Uniform image height for product cards */
+    object-fit: cover; /* Crop to fill without distortion */
+    border-radius: 12px;
+}
+
+/* Styling for buttons */
+button {
+    background-color: #6FAF75;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #5B9A61;
+}
+
+/* ABOUT PAGE */
+
+/* ABOUT PAGE */
+
+.about-main {
+    padding: 40px;
+    background: linear-gradient(135deg, #ffffff, #5B9A61);
+    gap: 40px; /* Increase gap between sections */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center the content */
+}
+
+.about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ffffff; /* White background for the section */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* More subtle shadow */
+    color: #333333; /* Dark text for readability */
+    margin-bottom: 20px;
+    max-width: 900px; /* Limit the width for better readability */
+    width: 100%;
+}
+
+.about-section h4 {
+    margin-top: 20px;
+    color: #4e7c5e; /* Subtle green color for the heading text */
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.6; /* Line spacing for easier readability */
+    font-weight: 400; /* Slightly lighter weight for the text */
+}
+
+.about-section img {
+    max-width: 100%; /* Ensure image doesn't overflow */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 12px;
+    margin-bottom: 20px;
+    max-height: 400px; /* Cap the height of the image to prevent it from being too large */
+    object-fit: cover; /* Ensures the image fills the space without stretching */
+}
+
+footer {
+    background-color: #2c2c2c;
+    color: #f5f5f5;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
+
+
+/* Cart Sidebar */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Initially hidden off-screen */
+    width: 300px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: right 0.3s ease; /* Smooth sliding animation */
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.cart-sidebar h2 {
+    margin-top: 0;
+}
+
+.cart-sidebar button {
+    background-color: #6FAF75;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.cart-sidebar button:hover {
+    background-color: #5B9A61;
+}
+
+/* Order Popup */
+/* Order Button in Cart */
+#order-btn {
+    background-color: #FF8C00; /* Orange color for the Order button */
+    margin-top: 20px;
+}
+
+/* Order Popup */
+
+.order-popup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001; /* Make sure the popup appears above everything else */
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.popup-content button {
+    background-color: #6FAF75;
+    color: white;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.popup-content button:hover {
+    background-color: #5B9A61;
+}
+
+#freebies-image {
+    width: 100%;  /* Ensure the image takes the available width */
+    max-width: 300px; /* You can adjust this based on your design */
+    height: auto; /* Maintain aspect ratio */
+    margin-top: 20px; /* Add some space above the image */
+    border-radius: 10px; /* Optional: Add some border radius for rounded corners */
+}
+
+/* -------------------------- */
+/* Responsive design rules */
+/* -------------------------- */
+
+/* Large tablets / small desktops */
+@media (min-width: 1025px) {
+    /* On larger screens make the header fixed so it stays visible while scrolling */
+    :root { --header-height: 64px; }
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: var(--header-height);
+        padding: 0 20px;
+        z-index: 999;
+    }
+    /* Add padding to main so content isn't hidden under the fixed header */
+    main {
+        padding-top: var(--header-height);
+    }
+
+}
+
+/* Large tablets / small desktops */
+@media (max-width: 1024px) {
+    :root { --header-height: 56px; }
+    .products-main {
+        padding: 30px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .section1 {
+        height: 35vh;
+    }
+}
+
+/* Tablets and large phones */
+@media (max-width: 768px) {
+    header {
+        padding: 10px 14px;
+    }
+
+    header nav {
+        gap: 12px;
+    }
+
+    /* On tablet and smaller, hide the normal nav and show the menu toggle */
+    header nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: transparent;
+        border: none;
+        font-size: 26px;
+        color: #fff;
+    }
+
+    /* hide the inline nav on small screens by default; when header.nav-open is present show it as a stacked block in flow */
+    header nav {
+        display: none;
+        position: static;
+        width: 100%;
+        background-color: transparent;
+        padding: 0;
+        box-shadow: none;
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    header.nav-open nav {
+        display: flex;
+    }
+
+    header nav a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 12px;
+        color: #fff;
+        background-color: rgba(125,174,122,0.05);
+        border-radius: 6px;
+    }
+
+    .section1 {
+        height: 30vh;
+        gap: 8vh;
+        padding: 10px;
+    }
+
+    .section2,
+    .section3,
+    .about-main,
+    .products-main {
+        margin: 16px;
+        padding: 16px;
+    }
+
+    .section3 {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .section3 img {
+        max-width: 220px;
+        width: 50%;
+        height: auto;
+    }
+
+    .products-main img {
+        height: 140px;
+    }
+
+    .login-section,
+    .signup-section,
+    .signup2-section {
+        width: 90%;
+        max-width: 420px;
+        padding: 24px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .cart-sidebar {
+        width: 320px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    header {
+        padding: 10px;
+    }
+
+    /* show toggle and collapse nav by default on very small screens */
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    header.nav-open nav {
+        display: flex;
+    }
+
+    .section1 {
+        height: 28vh;
+        gap: 6vh;
+    }
+
+    /* Narrow phones get an even smaller hero so content is visible above the fold */
+    @media (max-width: 375px) {
+        :root { --header-height: 48px; }
+        header { padding: 8px 10px; }
+        .section1 { height: 24vh; gap: 4vh; }
+        .section2, .section3, .about-main, .products-main { margin: 8px; padding: 10px; }
+        .products-main img { height: 110px; }
+        body { font-size: 15px; }
+        .section3 img { width: 60%; max-width: 160px; }
+    }
+
+    .section2,
+    .section3,
+    .about-main,
+    .products-main {
+        margin: 12px;
+        padding: 12px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .products-main img {
+        height: 120px;
+    }
+
+    .cart-sidebar {
+        width: 100%;
+        right: -100%; /* hide fully off-screen by default on very small screens */
+    }
+
+    .cart-sidebar.open {
+        right: 0; /* helper class if you want to toggle via class */
+    }
+}
+
+/* Utility: reduce text size for very small screens */
+@media (max-width: 360px) {
+    body {
+        font-size: 14px;
+    }
+    .section3 p,
+    .about-section h4 {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 ECOmmerce: EcoProducts</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" sizes="32x32">
+    <link rel="stylesheet" href="css/style1.css">
+</head>
+<body>
+    <header>
+        <p style="margin: 0;">v1.0</p>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" onclick="toggleMenu()">☰</button>
+        <nav id="main-nav">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="account.html">Account</a>
+            <a href="about.html">About</a>
+            <a href="javascript:void(0);" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="products-main">
+        <section class="product-grid">
+            <!-- Product 1 -->
+            <div>
+                <img src="assets/ECO1.jpg" alt="handmade wooden basket">
+                <h5>Handmade Wooden Basket</h5>
+                <p>Eco-friendly basket made from natural materials.</p>
+                <p>Price: <span class="price">PHP 100</span></p>
+                <button onclick="addToCart('Handmade Wooden Basket', 100)">Add to Cart</button>
+            </div>
+            <!-- Product 2 -->
+            <div>
+                <img src="assets/ECO2.jpg" alt="Bamboo Straws">
+                <h5>Bamboo Straws</h5>
+                <p>Eco-friendly bamboo straws, reusable and biodegradable.</p>
+                <p>Price: <span class="price">PHP 50</span></p>
+                <button onclick="addToCart('Bamboo Straws', 50)">Add to Cart</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div>
+                <img src="assets/ECO3.jpg" alt="Wooden Toothbrush">
+                <h5>Wooden Toothbrush</h5>
+                <p>Eco-friendly wooden toothbrush with biodegradable bristles.</p>
+                <p>Price: <span class="price">PHP 150</span></p>
+                <button onclick="addToCart('Wooden Toothbrush', 150)">Add to Cart</button>
+            </div>
+
+            <!-- Product 4 -->
+            <div>
+                <img src="assets/ECO4.jpg" alt="ECO socks">
+                <h5>ECO socks</h5>
+                <p>Comfortable and eco-friendly socks made from organic cotton.</p>
+                <p>Price: <span class="price">PHP 120</span></p>
+                <button onclick="addToCart('ECO socks', 120)">Add to Cart</button>
+            </div>
+
+            <!-- Product 5 -->
+            <div>
+                <img src="assets/ECO5.jpg" alt="Bamboo Bottle">
+                <h5>Bamboo Bottle</h5>
+                <p>Eco-friendly bamboo bottle for sustainable hydration.</p>
+                <p>Price: <span class="price">PHP 550</span></p>
+                <button onclick="addToCart('Bamboo Bottle', 550 )">Add to Cart</button>
+            </div>
+
+            <!-- Product 6 -->
+            <div>
+                <img src="assets/ECO6.jpg" alt="Herbal soap">
+                <h5>Herbal soap</h5>
+                <p>Natural herbal soap made with organic ingredients.</p>
+                <p>Price: <span class="price">PHP 86</span></p>
+                <button onclick="addToCart('Herbal soap', 86)">Add to Cart</button>
+            </div>
+
+            <!-- Product 7 -->
+            <div>
+                <img src="assets/ECO7.jpg" alt="ECO Shampoo">
+                <h5>ECO Shampoo</h5>
+                <p>Natural herbal shampoo made with organic ingredients.</p>
+                <p>Price: <span class="price">PHP 30</span></p>
+                <button onclick="addToCart('ECO Shampoo', 30)">Add to Cart</button>
+            </div>
+
+            <!-- Product 8 -->
+            <div>
+                <img src="assets/ECO8.jpg" alt="sponge and scrubs made up of coconut husk">
+                <h5>Sponge and Scrubs</h5>
+                <p>Eco-friendly sponge and scrubs made from coconut husk.</p>
+                <p>Price: <span class="price">PHP 20</span></p>
+                <button onclick="addToCart('Sponge and Scrubs', 20)">Add to Cart</button>
+            </div>
+
+            <!-- Product 9 -->
+            <div>
+                <img src="assets/ECO9.jpg" alt="Egg Meals">
+                <h5>Egg Meals</h5>
+                <p>Delicious and nutritious egg-based meals made with organic ingredients.</p>
+                <p>Price: <span class="price">PHP 140</span></p>
+                <button onclick="addToCart('Egg Meals', 140)">Add to Cart</button>
+            </div>
+
+            <!-- Product 10 -->
+            <div>
+                <img src="assets/ECO10.jpg" alt="Sandwich Wraps">
+                <h5>Sandwich Wraps</h5>
+                <p>Eco-friendly sandwich wraps for sustainable food storage.</p>
+                <p>Price: <span class="price">PHP 100</span></p>
+                <button onclick="addToCart('Sandwich Wraps', 100)">Add to Cart</button>
+            </div>
+
+
+
+            <!-- Add other products in a similar way -->
+        </section>
+    </main>
+
+    <!-- Cart Sidebar (hidden by default) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <div id="cart-total">Total: $0.00</div>
+        <p>FREE SHIPPING!!</p>
+        <button onclick="closeCart()">Close Cart</button>
+        <button id="order-btn" onclick="placeOrder()">Order</button>
+        <img src="assets/freebies.jpg" alt="freebies" id="freebies-image">
+        <p style="text-align: center;">it comes with free bag!</p>
+
+
+    </div>
+
+    <div id="order-popup" class="order-popup">
+        <div class="popup-content">
+            <h3>Are you sure you want to place the order?</h3>
+            <button onclick="confirmOrder()">Yes</button>
+            <button onclick="closePopup()">Cancel</button> 
+        </div>
+    </div>
+
+    <footer>
+    <div class="footer-content">
+
+        <!-- Copyright Info -->
+        <p>&copy; 2025 ECOmmerce. All rights reserved.</p>
+
+        <!-- Social Media Links -->
+        <div class="social-media">
+            <a href="https://www.facebook.com/profile.php?id=61583953870200" target="_blank">Facebook</a>
+            <a href="https://vipdave009.github.io/MidTerm/">Created by || Dave Costillas</a>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="legal-links">
+            <a href="files/ECOMMERCE privacy.pdf">Privacy Policy</a>
+            <a href="files/ECOMMERCE T&S.pdf">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+    <script src="js/js1.js"></script>
+</body>
+</html>
